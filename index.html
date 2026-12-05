@@ -936,6 +936,11 @@
             border: 1px solid rgba(56, 189, 248, 0.3);
         }
         
+        .presentation-badge {
+            background: rgba(255, 189, 46, 0.15);
+            color: #ffbd2e;
+            border: 1px solid rgba(255, 189, 46, 0.3);
+        }
         .review-badge {
             background: rgba(52, 211, 153, 0.15);
             color: var(--accent-green);
@@ -1423,12 +1428,9 @@
           height: auto;
           z-index: -1;
           filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+          pointer-events: none;
           will-change: transform;
           user-select: none;
-      }
-      
-      .golden-bloon:active {
-          transform: scale(0.85);
       }
 
       /* ================= TOOLTIP STYLES ================= */
@@ -1588,7 +1590,24 @@
               transform: translateY(15px) translateX(0);
           }
       }
+
+        .pie-group:focus { outline: none; }
+        .pie-group:focus-visible .pie-slice { filter: brightness(1.3); }
+        button.info-icon { padding: 0; line-height: 1; }
+        .tooltip-container:focus-within .info-tooltip {
+            opacity: 1; visibility: visible; transform: translateY(-50%) translateX(15px);
+        }
+        @media (max-width: 768px) {
+            .tooltip-container:focus-within .info-tooltip { transform: translateY(15px) translateX(0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            body, .loader-spinner { animation: none; }
+            .view.active-view { animation: none; opacity: 1; }
+            .floating-relic, .golden-bloon { display: none; }
+            * { transition-duration: 0.01ms !important; }
+        }
 </style>
+<noscript><style>#loader-overlay{display:none}</style></noscript>
 </head>
   
 <body>
@@ -1624,7 +1643,7 @@
                 <div class="bio-container">
                     <div class="bio-heading">About</div>
                     <p class="bio">
-                        HBSc forensic science student at the University of Toronto with experiences ranging from business planning & accounting systems as well as laboratory asset management & equipment maintanance.
+                        HBSc forensic science student at the University of Toronto with experiences ranging from business planning & accounting systems as well as laboratory asset management & equipment maintenance.
                     </p>
                     <a href="#about" class="about-link-btn">
                         [ Read more about me ↗ ]
@@ -1690,9 +1709,9 @@
                     <div class="about-section">
                         <h3 class="about-heading">// Current Works</h3>
                         <ul class="status-list">
-                            <li><span class="status-dot green"></span> <strong>Academia:</strong> GPA holding on by a thread.</li>
-                            <li><span class="status-dot blue"></span> <strong>Research:</strong> Gained a new active member in my OC3 volunteer group!</li>
-                            <li><span class="status-dot yellow"></span> <strong>Other:</strong> Talking to upper-year professors, but not feeling any connections.</li>
+                            <li><span class="status-dot green"></span> <strong>Academia:</strong> GPA looks good...for now.</li>
+                            <li><span class="status-dot blue"></span> <strong>Research:</strong> Working on a correspondence with a professor!</li>
+                            <li><span class="status-dot yellow"></span> <strong>Other:</strong> Thinking about rendang.</li>
                         </ul>
                     </div>
         
@@ -1702,7 +1721,7 @@
                             <li>
                                 <div class="tooltip-container">
                                     University Pens Collected:&nbsp;<span class="stat-highlight">20 pens</span>
-                                    <i class="info-icon">i</i>
+                                    <button type="button" class="info-icon" aria-label="More details">i</button>
                                     <div class="info-tooltip">
                                         <div class="tooltip-category">🇮🇩 Indonesian (11)</div>
                                         <ul class="tooltip-list">
@@ -1754,7 +1773,7 @@
                             <li>
                                 <div class="tooltip-container">
                                     BTD6 Black-Bordered Maps:&nbsp;<span class="stat-highlight">26 / 88 maps</span>
-                                    <i class="info-icon">i</i>
+                                    <button type="button" class="info-icon" aria-label="More details">i</button>
                                     <div class="info-tooltip">
                                         <div class="tooltip-category">🎯 Progress by Difficulty</div>
                                         <ul class="tooltip-list">
@@ -1810,9 +1829,9 @@
                         <ul class="highlight-list">
                             <li>Awarded the International Scholar Award worth up to CAD 180,000 over four years.</li>
                             <li>Wrote an independent, sole-author, peer-reviewed forensic botany article in <i>Science & Justice</i>.</li>
-                            <li>Developed a cold-chain compliance tracker which track the degradation of volatile bio-assets
+                            <li>Developed a cold-chain compliance tracker which tracks the degradation of volatile bio-assets
 </li>
-                            <li>Founded a 5-membered volunteering group doing species locality classifications to help herbarium metadata digitization.</li>
+                            <li>Founded a five-member volunteering group doing species locality classifications to help herbarium metadata digitization.</li>
                         </ul>
                     </div>
 
@@ -1854,7 +1873,7 @@
             </div>
         
             <div class="pub-filters">
-                <button class="pub-filter-btn active" data-filter="all">All (2)</button>
+                <button class="pub-filter-btn active" data-filter="all">All (4)</button>
                 <button class="pub-filter-btn" data-filter="article">Articles</button>
                 <button class="pub-filter-btn" data-filter="experience">Experiences</button>
                 <button class="pub-filter-btn" data-filter="presentation">Presentations</button>
@@ -1863,7 +1882,7 @@
             <div class="publications-list">
                 <article class="pub-card featured-pub" data-category="article">
                     <div class="pub-header">
-                        <span class="pub-badge preprint-badge">Article</span>
+                        <span class="pub-badge article-badge">Article</span>
                         <span class="pub-year">2026</span>
                     </div>
                     
@@ -1901,33 +1920,66 @@
                     <h3 class="pub-title">Notes from Nature - Plants to Pixels</h3>
 
                     <p class="pub-authors">
-                        <strong style="color: var(--accent-green);">Research Contributor</strong>
+                        <strong style="color: var(--accent-green);">Research Volunteer &amp; OC3 Group Founder</strong>
                     </p>
 
                     <p class="pub-abstract">
-                        A project that digitizes historical herbarium specimens from the California Academy of Sciences (CAS). I handle the determination of plant specimen locality within the state of Oregon, interpreting geographic coordinates and systems such as datums and TRS/PLSS, and using Getty TGN and Google Maps to determine each specimen's county of origin.
+                        A project that digitizes historical herbarium specimens from the California Academy of Sciences (CAS). I help in interpreting GPS and TRS/PLSS systems to determine specimens’ county of origin. I also established the Oregon County Collection Collective (OC3), an 8-member volunteer group working in support of herbarium data digitization, among other similar projects.
                     </p>
 
                     <div class="pub-footer">
                         <div class="experience-stats" aria-label="Experience statistics">
-                            <span class="experience-stat"><strong>50</strong> Specimens Classified</span>
-                            <span class="experience-stat"><strong>3</strong> Hours</span>
+                            <span class="experience-stat"><strong>3.5k+</strong> Specimens Classified</span>
                         </div>
                     </div>
                 </article>
-              
-                <article class="pub-card placeholder-pub" data-category="presentation">
-                      <div class="pub-header">
-                          <span class="pub-badge" style="background: rgba(148, 163, 184, 0.15); color: var(--text-secondary); border: 1px solid rgba(148, 163, 184, 0.3);">Presentation</span>
-                          <span class="pub-year">TBA</span>
-                      </div>
-                      
-                      <h3 class="pub-title" style="color: var(--text-secondary);">Upcoming Presentations</h3>
-                      
-                      <p class="pub-abstract" style="color: var(--text-secondary); font-style: italic;">
-                          something is coming soon :)
-                      </p>
-                  </article>
+
+                <article class="pub-card" data-category="experience">
+                    <div class="pub-header">
+                        <span class="pub-badge review-badge">Experience</span>
+                    </div>
+
+                    <div style="color: var(--accent-blue); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;">
+                        Elsevier
+                    </div>
+
+                    <h3 class="pub-title">Science &amp; Justice</h3>
+
+                    <p class="pub-authors">
+                        <strong style="color: var(--accent-green);">Peer Review Pool Member</strong>
+                    </p>
+
+                    <p class="pub-abstract">
+                        Serving member of the external peer review pool for <i>Science &amp; Justice</i>, with subject-matter scope in forensic botany, molecular genetics, and statistical methodology.
+                    </p>
+                </article>
+
+                <article class="pub-card featured-pub" data-category="presentation">
+                    <div class="pub-header">
+                        <span class="pub-badge presentation-badge">Presentation</span>
+                        <span class="pub-year">2026</span>
+                    </div>
+
+                    <div style="color: var(--accent-blue); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;">
+                        Poster, presented at the BIO152H5F Science Slam, University of Toronto Mississauga
+                    </div>
+
+                    <h3 class="pub-title">Can plant DNA profiling reliably support a CODIS-like DNA database for forensic individual identification?</h3>
+
+                    <p class="pub-authors">
+                        <strong>Laturisa J.L.</strong>
+                    </p>
+
+                    <p class="pub-abstract">
+                        Forensic botany is a niche branch of forensic science that examines plant materials to assist in criminal investigations, and the individualization of these botanical evidence can prove to be useful in many cases. But while there is already a DNA database for humans (e.g. CODIS), establishing a similar repository for plants remains challenging.
+                    </p>
+
+                    <div class="pub-footer">
+                        <a href="https://doi.org/10.5281/zenodo.24854033" target="_blank" rel="noopener noreferrer" class="pub-doi-link">
+                            DOI: 10.5281/zenodo.24854033 ↗
+                        </a>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -1952,7 +2004,7 @@
                         
                         <div class="project-links">
                             <a href="https://drive.google.com/drive/folders/1rrypquIKyJnfLiTLfyiRsz2lSqqh1W04?usp=sharing" target="_blank" rel="noopener noreferrer" class="project-btn primary-btn">Templates ↗</a>
-                            <a href="https://github.com/JuergenLaw/financial-report-system" target="_blank" rel="noopener noreferrer" class="project-btn secondary-btn">Repo ↗</a>
+                            <a href="https://github.com/JuergenLaturisa/financial-report-system" target="_blank" rel="noopener noreferrer" class="project-btn secondary-btn">Repo ↗</a>
                         </div>
                     </div>
         
@@ -2070,7 +2122,7 @@
                             <span class="browser-title">portfolio // interactive-website</span>
                         </div>
                         <div class="preview-content">
-                            <img src="https://laturisa.is-a.dev/imagesprojects//Portfolio%20Preview%201.png" alt="Interactive Digital Portfolio Website Preview 1 for Juergen Law Laturisa" class="project-slide active" />
+                            <img src="https://laturisa.is-a.dev/images/projects/Portfolio%20Preview%201.png" alt="Interactive Digital Portfolio Website Preview 1 for Juergen Law Laturisa" class="project-slide active" />
                             <img src="https://laturisa.is-a.dev/images/projects/Portfolio%20Preview%202.png" alt="Interactive Digital Portfolio Website Preview 2 for Juergen Law Laturisa" class="project-slide" />
                             <img src="https://laturisa.is-a.dev/images/projects/Portfolio%20Preview%203.png" alt="Interactive Digital Portfolio Website Preview 3 for Juergen Law Laturisa" class="project-slide" />
                         </div>
@@ -2080,7 +2132,7 @@
                         <div class="project-description">
                             <h4>// Overview</h4>
                             <p>
-                                Designed and developed from scratch, the website combines custom interactive visualizations, responsive design, and dynamic user interface to present a portolio for ongoing research and development in a unique format. 
+                                Designed and developed from scratch, the website combines custom interactive visualizations, responsive design, and dynamic user interface to present a portfolio for ongoing research and development in a unique format. 
                             </p>
                         </div>
         
@@ -2356,7 +2408,7 @@
                 </svg>
 
         
-                <div id="slice-label" class="slice-label-box">PICK A PROFILE</div>
+                <div id="slice-label" class="slice-label-box">// PICK A PROFILE</div>
             </div>
 
             <div class="contact-block">
@@ -2384,6 +2436,7 @@
     </div>
 
     <script>
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const loaderOverlay = document.getElementById('loader-overlay');
         const loaderBar = document.getElementById('loader-bar');
         
@@ -2453,7 +2506,7 @@
                 requestAnimationFrame(renderCursor);
             }
 
-            renderCursor();
+            if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) renderCursor();
 
             // Hash-based page router
             function router() {
@@ -2468,6 +2521,8 @@
                 views.forEach((view) => view.classList.remove('active-view'));
                 targetView.classList.add('active-view');
                 window.scrollTo(0, 0);
+                const titles = { about: 'About', cv: 'CV', publications: 'Research & Publications', projects: 'Projects', profiles: 'Profiles' };
+                document.title = (titles[hash] ? titles[hash] + ' | ' : '') + 'Juergen Law Laturisa | Personal Website';
             }
 
             window.addEventListener('hashchange', router);
@@ -2510,7 +2565,7 @@
             // About Me: Image Slider
             const slides = document.querySelectorAll('.portrait-slide');
             
-            if (slides.length > 0) {
+            if (slides.length > 0 && !prefersReducedMotion) {
                 let currentSlideIndex = 0;
             
                 setInterval(() => {
@@ -2525,7 +2580,7 @@
 
             projectContainers.forEach((container, index) => {
                 const projectSlides = container.querySelectorAll('.project-slide');
-                if (projectSlides.length > 1) {
+                if (projectSlides.length > 1 && !prefersReducedMotion) {
                     let currentProjIndex = 0;
                     const cycleInterval = 5000;
                     const staggerDelay = index * 1000;
@@ -2542,6 +2597,12 @@
 
             // Profiles: interactive identity matrix
             pieGroups.forEach((group) => {
+                group.setAttribute('tabindex', '0');
+                group.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); group.click(); }
+                });
+                group.addEventListener('focus', () => group.dispatchEvent(new Event('mouseenter')));
+                group.addEventListener('blur', () => group.dispatchEvent(new Event('mouseleave')));
                 group.addEventListener('mouseenter', () => {
                     const name = group.getAttribute('data-name');
                     sliceLabel.textContent = `[ OPEN ${name.toUpperCase()} ↗ ]`;
@@ -2550,7 +2611,7 @@
 
                 group.addEventListener('mouseleave', () => {
                     sliceLabel.textContent = '// PICK A PROFILE';
-                    sliceLabel.style.borderColor = 'rgba(0, 255, 102, 0.3)';
+                    sliceLabel.style.borderColor = '';
                 });
 
                 group.addEventListener('click', () => {
@@ -2612,6 +2673,7 @@
         function spawnRelic() {
             const relic = document.createElement("div");
             relic.className = "floating-relic";
+            relic.setAttribute("aria-hidden", "true");
 
             const randomSymbol = relicSymbols[Math.floor(Math.random() * relicSymbols.length)];
             relic.textContent = randomSymbol;
@@ -2654,7 +2716,7 @@
             setTimeout(scheduleNextRelic, nextDelay);
         }
 
-        setTimeout(scheduleNextRelic, 3000);
+        if (!prefersReducedMotion) setTimeout(scheduleNextRelic, 3000);
 
         // ================= GOLDEN BLOON EASTER EGG =================
         function spawnGoldenBloon() {
@@ -2662,7 +2724,8 @@
             
             bloon.src = "https://www.bloonswiki.com/images/thumb/3/37/BTD6_bloon_GoldenBloon.png/100px-BTD6_bloon_GoldenBloon.png";
             bloon.className = "golden-bloon";
-            bloon.alt = "Golden Bloon Easter Egg - Click me!";
+            bloon.alt = "";
+            bloon.setAttribute("aria-hidden", "true");
         
             document.body.appendChild(bloon);
         
@@ -2696,7 +2759,7 @@
         
         }
         
-        setInterval(spawnGoldenBloon, 60000);
+        if (!prefersReducedMotion) setInterval(spawnGoldenBloon, 60000);
         
     </script>
 </body>
