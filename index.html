@@ -818,6 +818,7 @@ html::after{content:"";position:fixed;right:-70px;bottom:-90px;width:390px;heigh
 .about-side .about-section{margin-bottom:0}
 .fun-facts-list.interest-list{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1rem}
 @media (max-width:768px){.about-side{display:contents}}
+.cv-cite+.cv-cite{margin-top:.6rem}
 </style>
 </head>
   
@@ -1023,10 +1024,11 @@ html::after{content:"";position:fixed;right:-70px;bottom:-90px;width:390px;heigh
                 </ul>
 
                 <h3 class="cv-sec">Peer-Reviewed Publications</h3>
-                <p class="cv-cite">Laturisa, J. L. (2026). Re-evaluating RAPD-based plant DNA evidence from the 1992 Maricopa homicide investigation: A modern reassessment of the first court-accepted molecular botanical evidence. Sci. Justice, 66(6), 101530. <a href="https://doi.org/10.1016/j.scijus.2026.101530" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.scijus.2026.101530</a></p>
+                <p class="cv-cite">Laturisa, J. L. (2026). Re-evaluating RAPD-based plant DNA evidence from the 1992 Maricopa homicide investigation: A modern reassessment of the first court-accepted molecular botanical evidence. <i>Sci. Justice</i>, 66(6), 101530. <a href="https://doi.org/10.1016/j.scijus.2026.101530" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.scijus.2026.101530</a></p>
+                <p class="cv-cite">Laturisa, J. L. Reconsidering the Evidential Interpretation of <i>Osmanthus fragrans</i> STR Profiles. [Manuscript in Preparation for <i>Forensic Sci. Int. Genet.</i>].</p>
 
                 <h3 class="cv-sec">Posters &amp; Presentations</h3>
-                <p class="cv-cite">Laturisa, J. L. (2026). Can plant DNA profiling reliably support a CODIS-like DNA database for forensic individual identification? [Poster, presented at the BIO152H5F Science Slam, University of Toronto]. <a href="https://doi.org/10.5281/zenodo.24854033" target="_blank" rel="noopener noreferrer">https://doi.org/10.5281/zenodo.24854033</a></p>
+                <p class="cv-cite">Laturisa, J. L. (2026). <i>Can plant DNA profiling reliably support a CODIS-like DNA database for forensic individual identification?</i> [Poster, presented at the BIO152H5F Science Slam, University of Toronto]. <a href="https://doi.org/10.5281/zenodo.24854033" target="_blank" rel="noopener noreferrer">https://doi.org/10.5281/zenodo.24854033</a></p>
 
                 <h3 class="cv-sec">Research &amp; Academic Experience</h3>
                 <div class="cv-row"><strong>Plants to Pixels – California Academy of Sciences</strong><span>Mississauga, Canada</span></div>
@@ -1110,10 +1112,11 @@ html::after{content:"";position:fixed;right:-70px;bottom:-90px;width:390px;heigh
             </div>
         
             <div class="pub-filters">
-                <button class="pub-filter-btn active" data-filter="all">All (5)</button>
+                <button class="pub-filter-btn active" data-filter="all">All (6)</button>
                 <button class="pub-filter-btn" data-filter="article">Articles</button>
-                <button class="pub-filter-btn" data-filter="experience">Experiences</button>
                 <button class="pub-filter-btn" data-filter="presentation">Presentations</button>
+                <button class="pub-filter-btn" data-filter="experience">Experiences</button>
+                
                 <button class="pub-filter-btn" data-filter="service">Services</button>
             </div>
         
@@ -1141,6 +1144,53 @@ html::after{content:"";position:fixed;right:-70px;bottom:-90px;width:390px;heigh
                     <div class="pub-footer">
                         <a href="https://doi.org/10.1016/j.scijus.2026.101530" target="_blank" rel="noopener noreferrer" class="pub-doi-link">
                             DOI: 10.1016/j.scijus.2026.101530 ↗
+                        </a>
+                    </div>
+                </article>
+
+                <article class="pub-card" data-category="article">
+                    <div class="pub-header">
+                        <span class="pub-badge article-badge">Article</span>
+                    </div>
+
+                    <div style="color: var(--accent-blue); font-family: 'Inter', sans-serif; font-size: 0.85rem;">
+                        Manuscript in Preparation for Forensic Science International: Genetics
+                    </div>
+
+                    <h3 class="pub-title">Reconsidering the Evidential Interpretation of <i>Osmanthus fragrans</i> STR Profiles</h3>
+
+                    <p class="pub-authors">
+                        <strong>Laturisa J.L.</strong>, Independent
+                    </p>
+
+                    <p class="pub-abstract">
+                        This correspondence presents a discussion of Liang et al.’s STR multiplex system for <i>O. fragrans</i> and its application to two forensic cases, particularly regarding the statistical calculations surrounding the case and the assumptions for said calculations.
+                    </p>
+                </article>
+
+                <article class="pub-card featured-pub" data-category="presentation">
+                    <div class="pub-header">
+                        <span class="pub-badge presentation-badge">Presentation</span>
+                        <span class="pub-year">2026</span>
+                    </div>
+
+                    <div style="color: var(--accent-blue); font-family: 'Inter', sans-serif; font-size: 0.85rem;">
+                        Poster, presented at the BIO152H5F Science Slam, University of Toronto Mississauga
+                    </div>
+
+                    <h3 class="pub-title">Can plant DNA profiling reliably support a CODIS-like DNA database for forensic individual identification?</h3>
+
+                    <p class="pub-authors">
+                        <strong>Laturisa J.L.</strong>
+                    </p>
+
+                    <p class="pub-abstract">
+                        Forensic botany is a niche branch of forensic science that examines plant materials to assist in criminal investigations, and the individualization of these botanical evidence can prove to be useful in many cases. But while there is already a DNA database for humans (e.g. CODIS), establishing a similar repository for plants remains challenging.
+                    </p>
+
+                    <div class="pub-footer">
+                        <a href="https://doi.org/10.5281/zenodo.24854033" target="_blank" rel="noopener noreferrer" class="pub-doi-link">
+                            DOI: 10.5281/zenodo.24854033 ↗
                         </a>
                     </div>
                 </article>
@@ -1203,33 +1253,6 @@ html::after{content:"";position:fixed;right:-70px;bottom:-90px;width:390px;heigh
                             <span class="experience-stat"><strong>18+</strong> Sessions</span>
                             <span class="experience-stat"><strong>Highest</strong> Selection Test Score</span>
                         </div>
-                    </div>
-                </article>
-
-                <article class="pub-card featured-pub" data-category="presentation">
-                    <div class="pub-header">
-                        <span class="pub-badge presentation-badge">Presentation</span>
-                        <span class="pub-year">2026</span>
-                    </div>
-
-                    <div style="color: var(--accent-blue); font-family: 'Inter', sans-serif; font-size: 0.85rem;">
-                        Poster, presented at the BIO152H5F Science Slam, University of Toronto Mississauga
-                    </div>
-
-                    <h3 class="pub-title">Can plant DNA profiling reliably support a CODIS-like DNA database for forensic individual identification?</h3>
-
-                    <p class="pub-authors">
-                        <strong>Laturisa J.L.</strong>
-                    </p>
-
-                    <p class="pub-abstract">
-                        Forensic botany is a niche branch of forensic science that examines plant materials to assist in criminal investigations, and the individualization of these botanical evidence can prove to be useful in many cases. But while there is already a DNA database for humans (e.g. CODIS), establishing a similar repository for plants remains challenging.
-                    </p>
-
-                    <div class="pub-footer">
-                        <a href="https://doi.org/10.5281/zenodo.24854033" target="_blank" rel="noopener noreferrer" class="pub-doi-link">
-                            DOI: 10.5281/zenodo.24854033 ↗
-                        </a>
                     </div>
                 </article>
 
